@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: asono
+      POSTGRES_USER: asono
+      POSTGRES_PASSWORD: ${ASONO_DB_PASSWORD:?Set ASONO_DB_PASSWORD in .env first}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U asono -d asono"]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5184:8080"
+    environment:
+      ConnectionStrings__Postgres: Host=db;Database=asono;Username=asono;Password=${ASONO_DB_PASSWORD}
+      Asono__DataDirectory: /app/state
+    volumes:
+      - appstate:/app/state
+volumes:
+  database:
+  appstate:

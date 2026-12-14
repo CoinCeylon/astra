@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS profiles (user_id TEXT PRIMARY KEY REFERENCES users(id), name TEXT NOT NULL, age INTEGER NOT NULL, gender TEXT NOT NULL, height REAL NOT NULL, weight REAL NOT NULL, activity TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS conditions (name TEXT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS allergies (name TEXT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS profile_conditions (user_id TEXT REFERENCES profiles(user_id), name TEXT REFERENCES conditions(name), PRIMARY KEY(user_id,name));
+CREATE TABLE IF NOT EXISTS profile_allergies (user_id TEXT REFERENCES profiles(user_id), name TEXT REFERENCES allergies(name), PRIMARY KEY(user_id,name));
+CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, serving TEXT NOT NULL, sodium REAL NOT NULL, added REAL NOT NULL, sat REAL NOT NULL, kcal REAL NOT NULL, fat REAL NOT NULL, sugar REAL NOT NULL, protein REAL NOT NULL, carb REAL NOT NULL, shape TEXT NOT NULL, top TEXT NOT NULL, word TEXT NOT NULL, owner_id TEXT REFERENCES users(id));
+CREATE TABLE IF NOT EXISTS ingredients (name TEXT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS product_ingredients (product_id INTEGER REFERENCES products(id), position INTEGER NOT NULL, name TEXT REFERENCES ingredients(name), PRIMARY KEY(product_id,position));
+CREATE TABLE IF NOT EXISTS product_allergies (product_id INTEGER REFERENCES products(id), name TEXT REFERENCES allergies(name), PRIMARY KEY(product_id,name));
+CREATE TABLE IF NOT EXISTS risk_rules (key TEXT PRIMARY KEY, label TEXT NOT NULL, dv REAL NOT NULL, unit TEXT NOT NULL, why TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS rule_conditions (key TEXT REFERENCES risk_rules(key), name TEXT REFERENCES conditions(name), PRIMARY KEY(key,name));
+CREATE TABLE IF NOT EXISTS servings (id TEXT NOT NULL, user_id TEXT REFERENCES users(id), day TEXT NOT NULL, product_id INTEGER REFERENCES products(id), quantity REAL NOT NULL CHECK(quantity>0), PRIMARY KEY(user_id,id));
+CREATE INDEX IF NOT EXISTS diary_day ON servings(user_id, day);

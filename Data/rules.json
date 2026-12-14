@@ -1,0 +1,36 @@
+[
+  {
+    "key": "sodium",
+    "label": "Sodium",
+    "dv": 2300,
+    "unit": "mg",
+    "conditions": [
+      "Hypertension",
+      "Kidney disease",
+      "Heart disease"
+    ],
+    "why": "Sodium contributes to daily salt intake. Your selected condition makes the sodium amount worth checking against your care plan."
+  },
+  {
+    "key": "added",
+    "label": "Added sugars",
+    "dv": 50,
+    "unit": "g",
+    "conditions": [
+      "Diabetes",
+      "Obesity"
+    ],
+    "why": "Added sugars contribute carbohydrate and calories. For diabetes, total carbohydrate also matters."
+  },
+  {
+    "key": "sat",
+    "label": "Saturated fat",
+    "dv": 20,
+    "unit": "g",
+    "conditions": [
+      "Heart disease",
+      "High cholesterol"
+    ],
+    "why": "Saturated fat is relevant when managing LDL cholesterol and cardiovascular health."
+  }
+]
